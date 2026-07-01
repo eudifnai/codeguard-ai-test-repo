@@ -1,0 +1,26 @@
+name: CodeGuard AI Test
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  codeguard:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run CodeGuard AI
+        uses: eudifnai/codeguard-ai@v0.1.0-rc.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          test_command: npm test
+          risk_level: standard
+          max_test_suggestions: 5
+          comment_mode: update
